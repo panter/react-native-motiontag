@@ -103,8 +103,9 @@ module.exports = function withIosAppDelegate(config) {
       newSrc: BACKGROUND_SESSION_OVERRIDE,
       anchors: [
         // Right after the AppDelegate class declaration, before its first member.
-        [/class AppDelegate\s*:\s*ExpoAppDelegate\s*\{/, 1],
-        [/:\s*ExpoAppDelegate\s*\{/, 1],
+        // Expo SDK 58 adds protocols after ExpoAppDelegate (ExpoReactNativeFactoryProvider).
+        [/class AppDelegate\s*:\s*ExpoAppDelegate\b[^{]*\{/, 1],
+        [/:\s*ExpoAppDelegate\b[^{]*\{/, 1],
       ],
     })
 
