@@ -182,6 +182,12 @@ SDK permissions (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`,
 `ACCESS_BACKGROUND_LOCATION`, `ACTIVITY_RECOGNITION`,
 `FOREGROUND_SERVICE_LOCATION`) are merged into the host manifest by Gradle.
 
+After an app update the package restarts tracking that was on: Google Play
+services can remove the SDK's wake-up geofence while it handles the update,
+which would leave a phone in standby without recording. Phones that block
+autostart (Xiaomi, for one) do not deliver the update broadcast until the
+app is opened.
+
 The SDK stores its state in the `motiontag_tracker` SharedPreferences file,
 which must be excluded from Android Auto Backup — restored backups would
 otherwise resurrect stale SDK state after a reinstall. Unless the app sets
