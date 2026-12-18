@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/panter/react-native-motiontag/compare/v0.5.0...v0.5.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **android:** resume tracking after an app update ([#19](https://github.com/panter/react-native-motiontag/issues/19)) ([7fc2ccc](https://github.com/panter/react-native-motiontag/commit/7fc2ccce133861e9e4b71cc3707b3e9cae695318))
+
 ## [0.5.0](https://github.com/panter/react-native-motiontag/compare/v0.4.1...v0.5.0) (2026-12-18)
 
 
