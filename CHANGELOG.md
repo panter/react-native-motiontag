@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/panter/react-native-motiontag/compare/v0.4.1...v0.5.0) (2026-12-18)
+
+
+### Features
+
+* **ios:** move to MotionTagSDK 8.1 ([#17](https://github.com/panter/react-native-motiontag/issues/17)) ([cc65e77](https://github.com/panter/react-native-motiontag/commit/cc65e776e1622f3e05879935c4f02d26b81aaacd))
+
 ## [0.4.1](https://github.com/panter/react-native-motiontag/compare/v0.4.0...v0.4.1) (2026-07-10)
 
 
