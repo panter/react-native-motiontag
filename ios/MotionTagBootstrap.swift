@@ -9,10 +9,16 @@ import UIKit
     /// and cannot run pre-RN init themselves.
     @MainActor
     @objc public static func bootstrap(launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
-        MotionTagCore.sharedInstance.initialize(
-            using: MotionTagDelegateImpl.shared,
-            launchOptions: launchOptions
-        )
+        // SDK 8 throws when its storage or a required Info.plist entry is missing. Launch anyway,
+        // as the SDK's own example does: the app must start even when tracking cannot.
+        do {
+            try MotionTagCore.sharedInstance.initialize(
+                using: MotionTagDelegateImpl.shared,
+                launchOptions: launchOptions
+            )
+        } catch {
+            NSLog("MotionTag initialisation failed: \(error)")
+        }
     }
 
     /// Forward background URL session events so the SDK can finish background uploads on
